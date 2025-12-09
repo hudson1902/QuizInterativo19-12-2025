@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo Moderno</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <audio id="sound-correct" src="correct.mp3" preload="auto"></audio>
+    <audio id="sound-incorrect" src="incorrect.mp3" preload="auto"></audio>
+
+    <div class="container">
+
+        <div id="start-screen" class="screen active">
+            <h1>Desafio de Conhecimento</h1>
+            <p>Por favor, digite seu nome e escolha um nível para começar o quiz de <strong>10 perguntas.</strong></p>
+            <input type="text" id="player-name" placeholder="Nome do Jogador" required>
+            <div class="level-selection">
+                <button class="level-btn" data-level="fácil">Fácil</button>
+                <button class="level-btn" data-level="médio">Médio</button>
+                <button class="level-btn" data-level="difícil">Difícil</button>
+            </div>
+            <button id="start-button" disabled>Iniciar Quiz</button>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="header">
+                <div id="score-display"><strong>Pontos: 0</strong></div>
+                <div id="timer-bar-container">
+                    <div id="timer-bar"></div>
+                </div>
+                <div id="timer-display">⏱️ 0:30</div>
+            </div>
+            <div id="question-area">
+                <p id="question-counter"></p>
+                <h2 id="question-text">Pergunta será exibida aqui...</h2>
+                <div id="options-container" class="options-grid">
+                    </div>
+            </div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <h2>Quiz Concluído!</h2>
+            <p>Obrigado por jogar, <span id="final-player-name"></span>!</p>
+            <h3>Sua Pontuação Total:</h3>
+            <div id="final-score">0</div>
+            <button id="restart-button">Recomeçar Desafio</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

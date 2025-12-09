@@ -1,0 +1,227 @@
+:root {
+    --primary-color: #2c3e50; /* Azul escuro/Cinzento */
+    --secondary-color: #3498db; /* Azul vibrante */
+    --correct-color: #27ae60; /* Verde esmeralda */
+    --incorrect-color: #e74c3c; /* Vermelho forte */
+    --bg-color: #ecf0f1; /* Fundo claro */
+    --card-bg: #ffffff;
+    --shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #bdc3c7 100%);
+    color: var(--primary-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    padding: 30px;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* --- Telas --- */
+.screen {
+    display: none;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Cabeçalho do Quiz (Placar e Timer) --- */
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--secondary-color);
+    font-weight: 600;
+}
+
+#score-display, #timer-display {
+    font-size: 1.2em;
+    padding: 5px 0;
+}
+
+/* --- Barra de Progresso do Tempo --- */
+#timer-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#timer-bar {
+    height: 100%;
+    width: 100%; /* Começa em 100% e diminui via JS */
+    background-color: var(--secondary-color);
+    transition: width 0.3s linear;
+}
+
+/* --- Pergunta e Opções --- */
+#question-text {
+    font-size: 1.5em;
+    margin: 20px 0;
+    color: var(--primary-color);
+}
+
+#question-counter {
+    font-size: 0.9em;
+    color: #7f8c8d;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.option-btn {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    background-color: var(--secondary-color);
+    color: white;
+    transition: background-color 0.3s, transform 0.15s, box-shadow 0.3s;
+    box-shadow: 0 4px #2980b9; /* Sombra 3D */
+}
+
+.option-btn:hover:not(.disabled) {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px #2980b9;
+}
+
+.option-btn.disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Animações e Feedback */
+.correct {
+    background-color: var(--correct-color) !important;
+    box-shadow: 0 4px #2ecc71 !important;
+    animation: pulseCorrect 0.6s;
+}
+
+.incorrect {
+    background-color: var(--incorrect-color) !important;
+    box-shadow: 0 4px #c0392b !important;
+    animation: shakeIncorrect 0.6s;
+}
+
+@keyframes pulseCorrect {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+@keyframes shakeIncorrect {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* --- Tela Inicial e Botões de Controle --- */
+#player-name {
+    width: 80%;
+    padding: 12px;
+    margin: 20px 0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.level-selection {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.level-btn {
+    flex: 1;
+    background-color: #bdc3c7;
+    color: var(--primary-color);
+    padding: 10px;
+    box-shadow: 0 3px #95a5a6;
+}
+
+.level-btn.selected {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 3px #2980b9;
+}
+
+#start-button, #restart-button {
+    background-color: var(--correct-color);
+    color: white;
+    font-weight: bold;
+    padding: 15px;
+    margin-top: 15px;
+    box-shadow: 0 5px #27ae60;
+}
+
+#start-button:hover:not(:disabled), #restart-button:hover {
+    background-color: #2ecc71;
+    transform: translateY(-2px);
+    box-shadow: 0 7px #27ae60;
+}
+
+#start-button:disabled {
+    background-color: #95a5a6;
+    box-shadow: 0 5px #7f8c8d;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Tela Final --- */
+#final-score {
+    font-size: 4em;
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin: 15px 0 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Media Queries (Responsividade) --- */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+        border-radius: 0;
+        box-shadow: none;
+        min-height: 100vh;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .level-selection {
+        flex-direction: column;
+    }
+}
